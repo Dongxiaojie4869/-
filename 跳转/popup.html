@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>强制前台新开标签</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    width: 320px;
+    padding: 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f7f9fc;
+    color: #1e293b;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+  }
+
+  .title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  }
+
+  .row {
+    margin-bottom: 12px;
+  }
+
+  .row:last-child {
+    margin-bottom: 0;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fafafa;
+    color: #1e293b;
+    outline: none;
+  }
+
+  select:focus,
+  textarea:focus {
+    border-color: #6366f1;
+    background: #fff;
+  }
+
+  textarea {
+    height: 90px;
+    resize: none;
+    line-height: 1.5;
+  }
+
+  .tip {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 5px;
+  }
+
+  .switch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .switch {
+    width: 46px;
+    height: 26px;
+    border-radius: 13px;
+    background: #e2e8f0;
+    position: relative;
+    cursor: pointer;
+    transition: .2s;
+  }
+
+  .switch.active {
+    background: #6366f1;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: .2s;
+  }
+
+  .switch.active::after {
+    left: 23px;
+  }
+
+  .save-btn {
+    width: 100%;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+  }
+
+  .save-btn:hover {
+    filter: brightness(1.05);
+  }
+
+  .saved {
+    color: #10b981;
+    font-size: 13px;
+    margin-top: 10px;
+    text-align: center;
+    display: none;
+  }
+
+  .saved.show {
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="icon">🔗</div>
+    <div>
+      <div class="title">强制前台新开标签</div>
+      <div class="subtitle">中键打开链接增强工具</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row switch-row">
+      <label>启用插件</label>
+      <div class="switch" id="enableToggle"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label>中键打开方式</label>
+      <select id="openMode">
+        <option value="foreground">前台打开（自动跳转）</option>
+        <option value="background">后台打开（不跳转）</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label>网站黑名单</label>
+      <textarea id="blacklist" placeholder="example.com&#10;bilibili.com"></textarea>
+      <div class="tip">这些网站将恢复浏览器默认中键行为</div>
+    </div>
+  </div>
+
+  <button class="save-btn" id="saveBtn">保存设置</button>
+  <div class="saved" id="savedTip">✅ 已保存</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

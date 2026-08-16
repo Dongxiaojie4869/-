@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>强制前台新开标签 - 设置</title>
+<style>
+  body{width:360px;padding:20px;font-family:system-ui,sans-serif;margin:0}
+  h2{margin:0 0 16px;font-size:18px}
+  .row{margin-bottom:16px}
+  label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+  select,textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px;box-sizing:border-box}
+  textarea{height:100px;resize:vertical;font-family:monospace}
+  .tip{font-size:12px;color:#888;margin-top:4px}
+  button{background:#2563eb;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;font-size:14px;width:100%}
+  button:hover{background:#1d4ed8}
+  .saved{color:#16a34a;font-size:13px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+  <h2>强制前台新开标签</h2>
+
+  <div class="row">
+    <label>中键打开方式</label>
+    <select id="openMode">
+      <option value="foreground">前台打开（自动跳转）</option>
+      <option value="background">后台打开（不跳转）</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label>黑名单（每行一个域名）</label>
+    <textarea id="blacklist" placeholder="example.com&#10;bilibili.com"></textarea>
+    <div class="tip">这些网站插件完全不生效，中键恢复浏览器默认行为。</div>
+  </div>
+
+  <button id="saveBtn">保存设置</button>
+  <div class="saved" id="savedTip">已保存</div>
+
+  <script src="options.js"></script>
+</body>
+</html>
